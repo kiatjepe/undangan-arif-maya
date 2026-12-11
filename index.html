@@ -219,61 +219,28 @@ function bukaUndangan(){
   window.scrollTo(0,0);
 }
  </script>
- <!-- FINAL - JAWA TIPIS + BESAR + GERAK -->
+ <!-- PAKSA TEMA JAWA - VIA JS -->
 <style>
-  /* 1. Latar Kawung tipis */
-  body{
-    background-color:#fdf8ee !important;
-    background-image: radial-gradient(circle at 50% 50%, rgba(139,90,43,.08) 0 10px, transparent 11px);
-    background-size: 52px 52px;
-  }
-  /* 2. Kotak besar, pinggir rapet */
-  .container, .card, section, main{
-    max-width:100% !important; width:94% !important;
-    margin-left:auto !important; margin-right:auto !important;
-    padding-left:8px !important; padding-right:8px !important;
-    border:1px solid rgba(176,141,74,.5) !important;
-    position:relative !important; overflow:hidden !important;
-    box-shadow:none !important;
-    animation: naikHalus 1s ease-out both;
-  }
-  @keyframes naikHalus{ from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
-
-  /* 3. Foto & tulisan besar */
-  img{ width:100% !important; max-width:100% !important; height:auto !important; animation: napas 6s ease-in-out infinite; }
-  @keyframes napas{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.02)} }
-  h1{ font-size:38px !important; line-height:1.1 !important;
-    background:linear-gradient(90deg,#6b4a1e,#d4af37,#6b4a1e); background-size:200% auto;
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    animation: kilau 4s linear infinite; }
-  @keyframes kilau{ to{ background-position:200% center; } }
-  h2{ font-size:28px !important; }
-  p{ font-size:16px !important; line-height:1.6 !important; }
-  h1,h2,h3{ color:#6b4a1e !important; }
-
-  /* 4. Gunungan goyang */
-  .gunungan{ text-align:center; font-size:42px; line-height:1; animation: goyang 4s ease-in-out infinite; transform-origin: top center; }
-  @keyframes goyang{ 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(2deg)} 75%{transform:rotate(-2deg)} }
-
-  /* 5. Cahaya jalan bawah-kanan-kiri */
-  .container::after, .card::after, section::after{
-    content:""; position:absolute; inset:0; pointer-events:none; opacity:.8;
-    background:
-      linear-gradient(90deg, transparent, #d4af37, transparent) bottom / 120px 1px no-repeat,
-      linear-gradient(180deg, transparent, #d4af37, transparent) right / 1px 120px no-repeat,
-      linear-gradient(0deg, transparent, #d4af37, transparent) left / 1px 120px no-repeat;
-    animation: jalan3Sisi 5s linear infinite;
-  }
-  @keyframes jalan3Sisi{
-    0%{ background-position:-120px 100%, 100% -120px, 0 100%; }
-    33%{ background-position:100% 100%, 100% 100%, 0 0; }
-    66%{ background-position:100% 100%, 100% 100%, 0 0; }
-    100%{ background-position:-120px 100%, 100% -120px, 0 100%; }
-  }
+  body{ background:#fdf8ee !important; }
+  section, .card{ width:94% !important; border:1px solid rgba(176,141,74,.6) !important; background:#fffdf8 !important; }
+  img{ width:100% !important; }
+  h1{ font-size:38px !important; }
 </style>
-
-<!-- GUNUNGAN - tempel di paling atas, di bawah <body> -->
-<div class="gunungan">▲<br><span style="font-size:14px;">🌿</span></div>
-<!-- AKHIR FINAL -->
+<script>
+  setTimeout(function(){
+    // Paksa semua latar pink jadi krem
+    document.querySelectorAll('*').forEach(function(el){
+      var bg = window.getComputedStyle(el).backgroundColor;
+      if(bg.includes('255, 240') || bg.includes('253, 230') || bg.includes('250, 235')){
+        el.style.backgroundColor = '#fdf8ee';
+        el.style.backgroundImage = 'none';
+      }
+    });
+    document.body.style.background = '#fdf8ee';
+    document.body.style.backgroundImage = 'radial-gradient(circle at 50% 50%, rgba(139,90,43,.10) 0 10px, transparent 11px)';
+    document.body.style.backgroundSize = '52px 52px';
+  }, 500);
+</script>
+<!-- AKHIR PAKSA -->
 </body>
 </html>
