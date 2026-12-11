@@ -219,5 +219,56 @@ function bukaUndangan(){
   window.scrollTo(0,0);
 }
  </script>
+ <!-- ANIMASI OPENING FINAL -->
+<style>
+  .anim-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+  .petal{position:absolute;top:-30px;font-size:22px;animation:jatuh linear infinite;opacity:.9}
+  @keyframes jatuh{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(110vh) rotate(360deg)}
+  }
+  .kupu{position:absolute;font-size:32px;animation:terbang 9s ease-in-out infinite}
+  @keyframes terbang{
+    0%{left:-10%;top:70%;transform:rotate(0deg)}
+    25%{top:50%;transform:rotate(15deg) scale(1.1)}
+    50%{left:45%;top:35%;transform:rotate(-15deg)}
+    75%{top:55%;transform:rotate(10deg)}
+    100%{left:110%;top:40%;transform:rotate(0deg)}
+  }
+  .kupu2{animation-duration:12s;animation-delay:2s;font-size:26px}
+  .merpati{position:absolute;left:-15%;font-size:42px;animation:lewat linear infinite}
+  @keyframes lewat{
+    0%{left:-15%;top:12%}
+    50%{top:8%}
+    100%{left:110%;top:15%}
+  }
+  .bunga-pojok{position:absolute;bottom:10px;font-size:28px;animation:goyang 2.5s ease-in-out infinite}
+  @keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+</style>
+
+<div class="anim-layer" id="animLayer">
+  <div class="merpati" style="top:12%; animation-duration:8s; animation-delay:0s;">🕊️</div>
+  <div class="merpati" style="top:19%; animation-duration:9s; animation-delay:1s; font-size:36px;">🕊️</div>
+  <div class="kupu">🦋</div>
+  <div class="kupu kupu2">🦋</div>
+  <div class="bunga-pojok" style="left:8px">🌸</div>
+  <div class="bunga-pojok" style="right:8px;animation-delay:.5s">🌷</div>
+</div>
+
+<script>
+  const layer = document.getElementById('animLayer');
+  const bunga = ['🌸','🌺','🌷','🌹'];
+  for(let i=0;i<18;i++){
+    let p = document.createElement('div');
+    p.className = 'petal';
+    p.innerText = bunga[Math.floor(Math.random()*bunga.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (5 + Math.random()*6) + 's';
+    p.style.animationDelay = (Math.random()*5) + 's';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    layer.appendChild(p);
+  }
+</script>
+<!-- AKHIR ANIMASI -->
 </body>
 </html>
