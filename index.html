@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding Of Arif & Mayasari</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+  body{background:#f8f1e5;color:#3a2e22;text-align:center}
+  .cover{height:100vh;background:url('foto1.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:30px 20px;color:white;background-color:#000}
+  .cover::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%)}
+  .cover>*{position:relative;z-index:1}
+  .cover h1{font-size:42px;line-height:1.1}
+  .cover p{margin:8px 0}
+  .btn{background:#c9a86a;color:white;border:none;padding:14px 28px;border-radius:30px;font-size:16px;cursor:pointer;margin-top:15px}
+  .section{padding:45px 20px;max-width:600px;margin:auto}
+  .card{background:white;padding:25px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.08);margin:15px 0}
+  .card img{width:100%;border-radius:15px;margin-top:10px}
+  .gold{color:#c9a86a}
+  .nama{font-size:28px;margin:10px 0}
+  input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+  .rekening{background:#3a2e22;color:white;padding:20px;border-radius:15px}
+  .rekening b{font-size:20px;letter-spacing:1px}
+  #countdown{font-size:20px;font-weight:bold;margin:15px 0}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <p>THE WEDDING OF</p>
+  <h1>Arif Rahman Hakim<br>&<br>Mayasari Dewi</h1>
+  <p>9 Januari 2027</p>
+  <p style="margin-top:20px">Kepada Yth<br>Bapak / Ibu / Saudara/i</p>
+  <h2 id="tamu" style="font-size:24px">Tamu Undangan</h2>
+  <button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+</div>
+
+<!-- ISI -->
+<div id="isi" style="display:none">
+
+  <div class="section">
+    <p>Dengan memohon rahmat Allah SWT,</p>
+    <p>Kami bermaksud menyempurnakan separuh agama kami</p>
+    <h2 class="gold" style="margin-top:20px">Mempelai</h2>
+    <div id="countdown"></div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <img src="foto_arif.jpg" alt="Arif & Mayasari">
+      <h2 class="nama">Arif Rahman Hakim</h2>
+      <p>Putra dari<br><b>Bapak Partukin & Ibu Siti Barokah</b></p>
+    </div>
+    <div style="font-size:30px">&</div>
+    <div class="card">
+      <img src="foto_mayasari.jpg" alt="Mayasari Dewi">
+      <h2 class="nama">Mayasari Dewi</h2>
+      <p>Putri dari<br><b>Alm. Bapak Eko Mujianto & Ibu Prihatin</b></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="gold">Save The Date</h2>
+    <div class="card">
+      <h3>Jumat, 9 Januari 2027</h3>
+      <p>08.00 - 10.00 WIB</p>
+      <p style="margin-top:10px"><b>Jl. Kapuk Muara, Gg. Meong RT 05 RW 04,<br>Penjaringan, Jakarta Utara</b></p>
+      <iframe 
+  src="https://www.google.com/maps?q=Jl.+Kapuk+Muara+Gg.+Meong+RT+05+RW+04+Penjaringan+Jakarta+Utara&output=embed"
+  width="100%" 
+  height="300" 
+  style="border:0;border-radius:15px;margin-top:15px" 
+  allowfullscreen="" 
+  loading="lazy">
+      </iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Kapuk+Muara+Gg.+Meong+RT+05+RW+04+Penjaringan+Jakarta+Utara" target="_blank">
+        <button class="btn">📍 Lihat Google Maps</button>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="gold">Galeri</h2>
+    <div class="card"><img src="foto2.jpg"></div>
+    <div class="card"><img src="foto3.jpg"></div>
+    <div class="card"><img src="foto4.jpg"></div>lazy
+  </div>
+
+  <div class="section">
+    <h2 class="gold">RSVP & Ucapan</h2>
+    <div class="card">
+      <input type="text" id="namaRSVP" placeholder="Nama Kamu">
+      <select id="hadir">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+      <textarea id="ucapan" rows="3" placeholder="Tulis ucapan untuk kedua mempelai..."></textarea>
+      <button class="btn" onclick="kirimUcapan()">Kirim Ucapan</button>
+      <div id="listUcapan" style="text-align:left;margin-top:15px"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="gold">Amplop Digital</h2>
+    <div class="card rekening">
+      <p>BANK BCA</p>
+      <b id="norek">4070409891</b>
+      <p>a.n. MAYASARI DEWI</p>
+      <button class="btn" onclick="salinRekening()">Salin Nomor Rekening</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <p>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+    <p style="margin-top:15px">Kami yang berbahagia,</p>
+    <h2 style="margin-top:10px">Arif & Mayasari</h2>
+  </div>
+
+</div>
+
+<script>
+  // Nama Tamu dari link ?to=Nama
+  const params = new URLSearchParams(window.location.search);
+  const to = params.get('to');
+  if(to){ document.getElementById('tamu').innerText = to; }
+
+  function bukaUndangan(){
+    document.getElementById('isi').style.display='block';
+    document.getElementById('isi').scrollIntoView({behavior:'smooth'});
+  }
+
+  // Countdown
+  const target = new Date("2027-01-09T08:00:00+07:00").getTime();
+  setInterval(()=>{
+    const now = new Date().getTime();
+    const jarak = target - now;
+    const hari = Math.floor(jarak/(1000*60*60*24));
+    const jam = Math.floor((jarak%(1000*60*60*24))/(1000*60*60));
+    const menit = Math.floor((jarak%(1000*60*60))/(1000*60));
+    const detik = Math.floor((jarak%(1000*60))/1000);
+    document.getElementById('countdown').innerHTML = hari+" Hari : "+jam+" Jam : "+menit+" Menit : "+detik+" Detik";
+  },1000);
+
+  function salinRekening(){
+    navigator.clipboard.writeText("4070409891");
+    alert("Nomor rekening berhasil disalin!");
+  }
+
+  function kirimUcapan(){
+    const nama = document.getElementById('namaRSVP').value || "Tamu";
+    const hadir = document.getElementById('hadir').value;
+    const ucapan = document.getElementById('ucapan').value;
+    const div = document.createElement('div');
+    div.innerHTML = "<b>"+nama+" ("+hadir+")</b><br>"+ucapan+"<hr>";
+    document.getElementById('listUcapan').prepend(div);
+    alert("Terima kasih ucapannya!");
+  }
+</script>
+  <audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('musik').play();this.style.display='none'" 
+  style="position:fixed;bottom:20px;right:20px;z-index:999;background:#C9A227;color:white;border:none;padding:12px 18px;border-radius:50px;font-weight:bold">
+  ▶️ Putar Musik
+</button>
+</body>
+</html>
