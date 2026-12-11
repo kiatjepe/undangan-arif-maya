@@ -219,56 +219,63 @@ function bukaUndangan(){
   window.scrollTo(0,0);
 }
  </script>
- <!-- ANIMASI OPENING FINAL -->
+ <!-- ANIMASI ELEGAN NATURAL -->
 <style>
   .anim-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
-  .petal{position:absolute;top:-30px;font-size:22px;animation:jatuh linear infinite;opacity:.9}
+  .petal{
+    position:absolute;top:-20px;
+    width:14px;height:14px;
+    background: radial-gradient(circle at 30% 30%, #ffd6e0, #f7a8b8);
+    border-radius: 80% 0 80% 0;
+    opacity:0;
+    animation:jatuh linear infinite;
+    filter: blur(0.3px);
+  }
   @keyframes jatuh{
-    0%{transform:translateY(0) rotate(0deg)}
-    100%{transform:translateY(110vh) rotate(360deg)}
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:.75}
+    90%{opacity:.6}
+    100%{transform:translateY(110vh) translateX(40px) rotate(320deg);opacity:0}
   }
-  .kupu{position:absolute;font-size:32px;animation:terbang 9s ease-in-out infinite}
-  @keyframes terbang{
-    0%{left:-10%;top:70%;transform:rotate(0deg)}
-    25%{top:50%;transform:rotate(15deg) scale(1.1)}
-    50%{left:45%;top:35%;transform:rotate(-15deg)}
-    75%{top:55%;transform:rotate(10deg)}
-    100%{left:110%;top:40%;transform:rotate(0deg)}
+  .gold{
+    position:absolute;border-radius:50%;
+    background: radial-gradient(circle, #fff6c9, transparent);
+    opacity:0;animation:melayang ease-in-out infinite;
   }
-  .kupu2{animation-duration:12s;animation-delay:2s;font-size:26px}
-  .merpati{position:absolute;left:-15%;font-size:42px;animation:lewat linear infinite}
-  @keyframes lewat{
-    0%{left:-15%;top:12%}
-    50%{top:8%}
-    100%{left:110%;top:15%}
+  @keyframes melayang{
+    0%,100%{transform:translateY(0);opacity:0}
+    50%{transform:translateY(-25px);opacity:.7}
   }
-  .bunga-pojok{position:absolute;bottom:10px;font-size:28px;animation:goyang 2.5s ease-in-out infinite}
-  @keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 </style>
 
-<div class="anim-layer" id="animLayer">
-  <div class="merpati" style="top:12%; animation-duration:8s; animation-delay:0s;">🕊️</div>
-  <div class="merpati" style="top:19%; animation-duration:9s; animation-delay:1s; font-size:36px;">🕊️</div>
-  <div class="kupu">🦋</div>
-  <div class="kupu kupu2">🦋</div>
-  <div class="bunga-pojok" style="left:8px">🌸</div>
-  <div class="bunga-pojok" style="right:8px;animation-delay:.5s">🌷</div>
-</div>
+<div class="anim-layer" id="animLayer"></div>
 
 <script>
   const layer = document.getElementById('animLayer');
-  const bunga = ['🌸','🌺','🌷','🌹'];
-  for(let i=0;i<18;i++){
+  for(let i=0;i<12;i++){
     let p = document.createElement('div');
     p.className = 'petal';
-    p.innerText = bunga[Math.floor(Math.random()*bunga.length)];
     p.style.left = Math.random()*100 + 'vw';
-    p.style.animationDuration = (5 + Math.random()*6) + 's';
-    p.style.animationDelay = (Math.random()*5) + 's';
-    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    p.style.animationDuration = (9 + Math.random()*6) + 's';
+    p.style.animationDelay = (Math.random()*8) + 's';
+    let s = 8 + Math.random()*10;
+    p.style.width = s + 'px';
+    p.style.height = s + 'px';
     layer.appendChild(p);
   }
+  for(let i=0;i<10;i++){
+    let g = document.createElement('div');
+    g.className = 'gold';
+    g.style.left = Math.random()*100 + 'vw';
+    g.style.top = (20 + Math.random()*70) + 'vh';
+    let s = 3 + Math.random()*5;
+    g.style.width = s + 'px';
+    g.style.height = s + 'px';
+    g.style.animationDuration = (4 + Math.random()*4) + 's';
+    g.style.animationDelay = (Math.random()*3) + 's';
+    layer.appendChild(g);
+  }
 </script>
-<!-- AKHIR ANIMASI -->
+<!-- AKHIR ANIMASI ELEGAN -->
 </body>
 </html>
