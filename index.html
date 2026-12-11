@@ -22,6 +22,19 @@
   .rekening{background:#3a2e22;color:white;padding:20px;border-radius:15px}
   .rekening b{font-size:20px;letter-spacing:1px}
   #countdown{font-size:20px;font-weight:bold;margin:15px 0}
+ /* ANIMASI */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes detak{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+.cover{background-size:cover; animation:zoomSlow 8s ease-in-out infinite alternate;}
+.section{animation:fadeUp 1s ease both;}
+.card{animation:fadeUp 0.8s ease both;}
+.card:nth-child(2){animation-delay:.2s}
+.card:nth-child(3){animation-delay:.4s}
+.btn{animation:detak 2s infinite;}
+.nama{animation:melayang 3s ease-in-out infinite;}
 </style>
 </head>
 <body>
@@ -196,5 +209,8 @@
   style="position:fixed;bottom:20px;right:20px;z-index:999;background:#C9A227;color:white;border:none;padding:12px 18px;border-radius:50px;font-weight:bold">
   ▶️ Putar Musik
 </button>
+ <!-- HATI MELAYANG -->
+<div style="position:fixed;bottom:20px;left:20px;font-size:24px;animation:melayang 2s infinite;z-index:99;">💖</div>
+<div style="position:fixed;bottom:20px;right:20px;font-size:24px;animation:melayang 2.5s infinite;z-index:99;">💖</div>
 </body>
 </html>
