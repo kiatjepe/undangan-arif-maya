@@ -219,9 +219,9 @@ function bukaUndangan(){
   window.scrollTo(0,0);
 }
  </script>
- <!-- ANIMASI ELEGAN NATURAL -->
+ <!-- ANIMASI ELEGAN - CUMA DI OPENING -->
 <style>
-  .anim-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+  .anim-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;transition:opacity 1s}
   .petal{
     position:absolute;top:-20px;
     width:14px;height:14px;
@@ -275,6 +275,20 @@ function bukaUndangan(){
     g.style.animationDelay = (Math.random()*3) + 's';
     layer.appendChild(g);
   }
+
+  // HILANGKAN SETELAH DIBUKA - BIAR GAK SAMPAI BAWAH
+  function hilangkanAnimasi(){
+    const a = document.getElementById('animLayer');
+    if(a){ a.style.opacity = '0'; setTimeout(()=>a.remove(), 1000); }
+  }
+  // 1. Hilang sendiri setelah 8 detik
+  setTimeout(hilangkanAnimasi, 8000);
+  // 2. Hilang langsung pas klik tombol Buka Undangan
+  document.addEventListener('click', (e) => {
+    if(e.target.innerText && e.target.innerText.toLowerCase().includes('buka')){
+      hilangkanAnimasi();
+    }
+  });
 </script>
 <!-- AKHIR ANIMASI ELEGAN -->
 </body>
